@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bm45rhnq35c2l"]
+
+[ext_resource type="TileSet" uid="uid://1bsymdtg11ag" path="res://data/world_tileset.tres" id="1_fh8d7"]
+
+[node name="World" type="Node2D" unique_id=1299924155]
+
+[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=155888336]
+tile_set = ExtResource("1_fh8d7")
+
+[node name="GroundDetail" type="TileMapLayer" parent="." unique_id=1988792508]
+tile_set = ExtResource("1_fh8d7")
+
+[node name="YsortGroup" type="TileMapLayer" parent="." unique_id=1812417731]
+y_sort_enabled = true
+
+[node name="Entities" type="TileMapLayer" parent="YsortGroup" unique_id=1569336408]
+y_sort_enabled = true
+
+[node name="props" type="TileMapLayer" parent="YsortGroup" unique_id=515057637]
+y_sort_enabled = true
+tile_set = ExtResource("1_fh8d7")
+
+[node name="CanopyLayer" type="TileMapLayer" parent="." unique_id=2099984679]
+tile_set = ExtResource("1_fh8d7")

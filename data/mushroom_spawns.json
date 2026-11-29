@@ -1,0 +1,64 @@
+{
+  "rarity_weights": {
+    "common": 1.0,
+    "uncommon": 0.5,
+    "rare": 0.15
+  },
+  "profiles": {
+    "woodland": {
+      "fruit_chance": 0.65,
+      "retry_seconds": [
+        180,
+        300
+      ],
+      "species": [
+        "morel",
+        "false_morel",
+        "honey_cap",
+        "funeral_bell"
+      ]
+    },
+    "glade": {
+      "fruit_chance": 0.6,
+      "retry_seconds": [
+        180,
+        300
+      ],
+      "species": [
+        "hedgehog",
+        "morel",
+        "destroying_angel",
+        "false_morel"
+      ]
+    },
+    "secluded": {
+      "fruit_chance": 0.25,
+      "retry_seconds": [
+        300,
+        480
+      ],
+      "species": [
+        "morel",
+        "hedgehog",
+        "honey_cap",
+        "funeral_bell",
+        "destroying_angel"
+      ]
+    },
+    "occasional": {
+      "fruit_chance": 0.12,
+      "retry_seconds": [
+        420,
+        660
+      ],
+      "species": [
+        "morel",
+        "false_morel",
+        "hedgehog",
+        "destroying_angel",
+        "honey_cap",
+        "funeral_bell"
+      ]
+    }
+  }
+}

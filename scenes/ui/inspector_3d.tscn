@@ -1,0 +1,378 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/inspector_3d.gd" id="1_script"]
+
+[node name="Inspector3D" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.07, 0.90)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MainRow" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StagePanel" type="PanelContainer" parent="Margin/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="Margin/MainRow/StagePanel"]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Margin/MainRow/StagePanel/ViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(360, 334)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Margin/MainRow/StagePanel/ViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2.35)
+fov = 38.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Margin/MainRow/StagePanel/ViewportContainer/SubViewport"]
+transform = Transform3D(0.766044, -0.413176, 0.492404, 0, 0.766044, 0.642788, -0.642788, -0.492404, 0.586824, 2, 3, 2)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+
+[node name="RimLight" type="DirectionalLight3D" parent="Margin/MainRow/StagePanel/ViewportContainer/SubViewport"]
+transform = Transform3D(-0.866025, 0.25, -0.433013, 0, 0.866025, 0.5, 0.5, 0.433013, -0.75, -2, 1.5, -2)
+light_color = Color(0.68, 0.82, 0.96, 1)
+light_energy = 0.55
+
+[node name="ModelPivot" type="Node3D" parent="Margin/MainRow/StagePanel/ViewportContainer/SubViewport"]
+
+[node name="StageOverlay" type="Control" parent="Margin/MainRow/StagePanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopHint" type="Label" parent="Margin/MainRow/StagePanel/StageOverlay"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 352.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.86, 0.88, 0.82, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.10, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "DRAG / WASD TO ROTATE 360°"
+
+[node name="ResetViewBtn" type="Button" parent="Margin/MainRow/StagePanel/StageOverlay"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -30.0
+offset_right = 86.0
+offset_bottom = -8.0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Reset View"
+
+[node name="CutBox" type="PanelContainer" parent="Margin/MainRow/StagePanel/StageOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -126.0
+offset_right = -8.0
+offset_bottom = 126.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.48, 1)
+theme_override_font_sizes/font_size = 10
+text = "STALK CUT"
+horizontal_alignment = 1
+
+[node name="BarRow" type="HBoxContainer" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="CutBar" type="ColorRect" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox/BarRow"]
+custom_minimum_size = Vector2(22, 156)
+layout_mode = 2
+color = Color(0.11, 0.10, 0.13, 1)
+
+[node name="GreenZone" type="ColorRect" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox/BarRow/CutBar"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 84.0
+offset_right = 20.0
+offset_bottom = 128.0
+color = Color(0.28, 0.82, 0.34, 1)
+
+[node name="KnifeMarker" type="ColorRect" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox/BarRow/CutBar"]
+layout_mode = 0
+offset_left = -3.0
+offset_right = 25.0
+offset_bottom = 5.0
+color = Color(0.96, 0.98, 1, 1)
+
+[node name="StrikesLabel" type="Label" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Strikes left: 2"
+horizontal_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="CutBtn" type="Button" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "CUT [Space]"
+
+[node name="LeaveBtn" type="Button" parent="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 9
+text = "Leave"
+
+[node name="JournalPanel" type="PanelContainer" parent="Margin/MainRow"]
+custom_minimum_size = Vector2(246, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin/MainRow/JournalPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainRow/JournalPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.28, 0.16, 0.10, 1)
+theme_override_font_sizes/font_size = 12
+text = "FIELD JOURNAL"
+
+[node name="PageNav" type="HBoxContainer" parent="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PrevBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow/PageNav"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "<"
+
+[node name="PageLabel" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow/PageNav"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "1 / 6"
+
+[node name="NextBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow/PageNav"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = ">"
+
+[node name="BannerRow" type="HBoxContainer" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SpecimenLabel" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.35, 0.21, 0.12, 1)
+theme_override_font_sizes/font_size = 10
+text = "SPECIMEN #1"
+
+[node name="SafetyLabel" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/BannerRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Untested"
+
+[node name="UnseenLabel" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.45, 0.30, 0.18, 1)
+theme_override_font_sizes/font_size = 10
+text = "Not yet collected!
+
+Forage in the forest glade and pluck or inspect this mushroom to unlock its 3D entry."
+autowrap_mode = 2
+
+[node name="AttrsGrid" type="GridContainer" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="CapLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "Cap:"
+
+[node name="CapBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "?"
+
+[node name="AttachLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "Attach:"
+
+[node name="AttachBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "?"
+
+[node name="UndersideLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "Underside:"
+
+[node name="UndersideBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "?"
+
+[node name="RingLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "Stem Ring:"
+
+[node name="RingBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "?"
+
+[node name="BaseLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "Root Base:"
+
+[node name="BaseBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "?"
+
+[node name="GuessLbl" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.10, 1)
+theme_override_font_sizes/font_size = 10
+text = "ID Guess:"
+
+[node name="GuessBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Unknown"
+
+[node name="NoteLabel" type="Label" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.22, 0.13, 1)
+theme_override_font_sizes/font_size = 9
+text = "Click attributes above to log traits."
+autowrap_mode = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="Margin/MainRow/JournalPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="NibbleBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Nibble"
+
+[node name="DropBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Drop"
+
+[node name="CloseBtn" type="Button" parent="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Close"
+
+[connection signal="pressed" from="Margin/MainRow/StagePanel/StageOverlay/ResetViewBtn" to="." method="_on_reset_view_pressed"]
+[connection signal="pressed" from="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox/CutBtn" to="." method="_on_cut_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/StagePanel/StageOverlay/CutBox/VBox/LeaveBtn" to="." method="_on_cancel_cut_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow/PageNav/PrevBtn" to="." method="_on_prev_page_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/HeaderRow/PageNav/NextBtn" to="." method="_on_next_page_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/CapBtn" to="." method="_on_cap_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/AttachBtn" to="." method="_on_attach_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/UndersideBtn" to="." method="_on_underside_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/RingBtn" to="." method="_on_ring_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/BaseBtn" to="." method="_on_base_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/AttrsGrid/GuessBtn" to="." method="_on_guess_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow/NibbleBtn" to="." method="_on_nibble_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow/DropBtn" to="." method="_on_drop_btn_pressed"]
+[connection signal="pressed" from="Margin/MainRow/JournalPanel/Margin/VBox/FooterRow/CloseBtn" to="." method="_on_close_btn_pressed"]

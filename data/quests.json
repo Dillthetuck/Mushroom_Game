@@ -1,0 +1,62 @@
+{
+  "quests": [
+	{
+	  "id": "cook_morel_quest",
+	  "npc_id": "cook",
+	  "speaker_name": "Chef Bram",
+	  "portrait_index": 0,
+	  "guild_name": "Cook's Guild",
+	  "target_mushroom_id": "morel",
+	  "lookalike_ids": [
+        "false_morel"
+	  ],
+	  "intro_lines": [
+		"Ah, a fresh forager! Welcome to the Cook's Guild.",
+		"I need those brown, wrinkly mushrooms for tonight's roast. I remember finding them around old fallen wood.",
+        "Some of the others look terribly similar. Take a good look before bringing one back; Barnaby by the gate can help you test a spare."
+	  ],
+	  "reminder_lines": [
+        "Any luck with those brown, wrinkly mushrooms near the fallen wood? The roast is waiting."
+	  ],
+	  "completed_lines": [
+        "The roast smells incredible thanks to you! The Cook's Guild won't forget it."
+	  ],
+	  "success_text": "Now THAT is a proper Morel! Firm, honeycombed, and fused clean to the stem. Magnificent work!",
+	  "wrong_safe_text": "Harmless, but not the wrinkly brown sort I remember for my roast. Keep looking.",
+	  "lethal_text": "Mmm, nutty flavor... wait. Why is my tongue tingling... *Chef Bram clutches the cauldron and collapses!*"
+	},
+	{
+	  "id": "doctor_hedgehog_quest",
+	  "npc_id": "doctor",
+	  "speaker_name": "Apothecary Mirel",
+	  "portrait_index": 1,
+	  "guild_name": "Doctor's Guild",
+	  "target_mushroom_id": "hedgehog",
+	  "lookalike_ids": [
+        "destroying_angel"
+	  ],
+	  "intro_lines": [
+		"Step softly. The Doctor's Guild is brewing a fever tonic before dusk.",
+		"I need the little tan mushrooms from the mossy glade. Their tops remind me of speckled bread.",
+        "There are pale ones out there too, and I don't trust them. Study what you find before bringing it back."
+	  ],
+	  "reminder_lines": [
+        "Look around the mossy glade for those tan, speckled mushrooms. Please check your specimen carefully."
+	  ],
+	  "completed_lines": [
+        "The fever tonic is simmering smoothly. You've got a sharp eye for fungi."
+	  ],
+	  "success_text": "Dotted tan cap, spotless white stem, not a trace of a volva cup. Perfect Hedgehog specimen!",
+	  "wrong_safe_text": "Harmless, but not the tan, speckled sort I need for the tonic.",
+	  "lethal_text": "Wait... is that a skirt ring on the stem?! Oh no\u2014 *Apothecary Mirel drops her mortar and collapses!*"
+	}
+  ],
+  "goat": {
+	"speaker_name": "Barnaby the Goat",
+	"portrait_index": 2,
+	"greeting_lines": [
+      "*Munch...* Baa? The guild's official taste-tester eyes your satchel expectantly."
+	],
+	"pat_text": "*Happy bleat!* Barnaby butts your knee gently."
+  }
+}

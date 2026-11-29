@@ -1,0 +1,193 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inspector_3d.tscn" id="2_insp"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 630.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.13, 0.16, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 336.0
+offset_right = 196.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0.86, 0.86, 0.78, 0.9)
+theme_override_colors/font_outline_color = Color(0.16, 0.13, 0.16, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "[E] Interact  [I] Inspect  [J] Journal"
+
+[node name="SatchelPanel" type="PanelContainer" parent="."]
+offset_left = 202.0
+offset_top = 302.0
+offset_right = 438.0
+offset_bottom = 354.0
+
+[node name="MarginContainer" type="MarginContainer" parent="SatchelPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 5
+
+[node name="SlotRow" type="HBoxContainer" parent="SatchelPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="JournalButton" type="Button" parent="."]
+offset_left = 446.0
+offset_top = 314.0
+offset_right = 532.0
+offset_bottom = 344.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Journal [J]"
+
+[node name="PlayerProfile" type="Panel" parent="."]
+offset_left = 10.0
+offset_top = 278.0
+offset_right = 134.0
+offset_bottom = 330.0
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="PlayerProfile"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Name" type="Label" parent="PlayerProfile"]
+offset_left = 55.0
+offset_top = 17.0
+offset_right = 120.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 12
+text = "Forager"
+mouse_filter = 2
+
+[node name="DialogueOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="DialogueBox" type="PanelContainer" parent="DialogueOverlay"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 216.0
+offset_right = 600.0
+offset_bottom = 350.0
+
+[node name="Margin" type="MarginContainer" parent="DialogueOverlay/DialogueBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="HBox" type="HBoxContainer" parent="DialogueOverlay/DialogueBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LeftCol" type="VBoxContainer" parent="DialogueOverlay/DialogueBox/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BodyLabel" type="Label" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol"]
+custom_minimum_size = Vector2(390, 74)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.22, 0.14, 0.10, 1)
+theme_override_font_sizes/font_size = 13
+text = "Dialogue goes here."
+autowrap_mode = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol"]
+layout_mode = 2
+
+[node name="ContinueHint" type="Label" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.45, 0.29, 0.17, 1)
+theme_override_font_sizes/font_size = 11
+text = "[SPACE / E] Next >"
+horizontal_alignment = 2
+
+[node name="ActionsRow" type="HBoxContainer" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GiveButton" type="Button" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Give #1"
+
+[node name="SecondaryButton" type="Button" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Pat"
+
+[node name="LeaveButton" type="Button" parent="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Leave"
+
+[node name="RightCol" type="VBoxContainer" parent="DialogueOverlay/DialogueBox/Margin/HBox"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PortraitFrame" type="ColorRect" parent="DialogueOverlay/DialogueBox/Margin/HBox/RightCol"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.32, 0.21, 0.13, 1)
+
+[node name="PortraitRect" type="TextureRect" parent="DialogueOverlay/DialogueBox/Margin/HBox/RightCol/PortraitFrame"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 68.0
+offset_bottom = 68.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerLabel" type="Label" parent="DialogueOverlay/DialogueBox/Margin/HBox/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.09, 1)
+theme_override_font_sizes/font_size = 11
+text = "Chef Bram"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Inspector3D" parent="." instance=ExtResource("2_insp")]
+
+[connection signal="pressed" from="JournalButton" to="." method="_on_journal_button_pressed"]
+[connection signal="pressed" from="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow/GiveButton" to="." method="_on_give_button_pressed"]
+[connection signal="pressed" from="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow/SecondaryButton" to="." method="_on_secondary_button_pressed"]
+[connection signal="pressed" from="DialogueOverlay/DialogueBox/Margin/HBox/LeftCol/FooterRow/ActionsRow/LeaveButton" to="." method="_on_leave_button_pressed"]

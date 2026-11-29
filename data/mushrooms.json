@@ -1,0 +1,202 @@
+{
+  "mushrooms": [
+	{
+	  "id": "morel",
+	  "sprite_index": 0,
+	  "name": "True Morel",
+	  "category": "culinary",
+	  "substrate": "rotting_log",
+	  "traits": {
+		"cap": "Honeycomb pitted ridges, warm brown",
+		"attachment": "Cap fused cleanly to stem",
+		"underside": "No gills (ridged exterior)",
+		"stem": "Pale cream, smooth",
+		"cross_section": "Completely hollow inside",
+		"base": "Simple tapered base"
+	  },
+	  "harvest": {
+		"knife_speed": 1.0,
+		"green_zone_ratio": 0.3
+	  },
+	  "outcome": "edible",
+	  "goat_reaction": {
+		"state": "happy",
+		"note": "The goat munches eagerly and lets out a contented bleat."
+	  },
+	  "self_test": {
+		"effect": "safe",
+		"note": "Nutty, earthy aroma. No strange numbness or bitterness."
+	  },
+	  "spawning": {
+		"rarity": "uncommon",
+		"group_min": 1,
+		"group_max": 2
+	  }
+	},
+	{
+	  "id": "false_morel",
+	  "sprite_index": 1,
+	  "name": "False Morel",
+	  "category": "lookalike",
+	  "substrate": "rotting_log",
+	  "traits": {
+		"cap": "Brain-like lobes, same warm brown palette",
+		"attachment": "Cap hangs detached like a skirt over the stem",
+		"underside": "Folds tucked underneath free edge",
+		"stem": "Pale cream, wrinkled",
+		"cross_section": "Stuffed with cottony chambers (not hollow)",
+		"base": "Thickened base"
+	  },
+	  "harvest": {
+		"knife_speed": 1.15,
+		"green_zone_ratio": 0.25
+	  },
+	  "outcome": "lethal",
+	  "goat_reaction": {
+		"state": "vomit",
+		"note": "Barnaby projectile vomits green slime, then recovers unharmed."
+	  },
+	  "self_test": {
+		"effect": "sick",
+		"note": "Sharp chemical tang! Your vision swims for a moment, definitely dangerous."
+	  },
+	  "spawning": {
+		"rarity": "uncommon",
+		"group_min": 1,
+		"group_max": 1
+	  }
+	},
+	{
+	  "id": "hedgehog",
+	  "sprite_index": 2,
+	  "name": "Hedgehog Mushroom",
+	  "category": "medicinal",
+	  "substrate": "mossy_boulder",
+	  "traits": {
+		"cap": "Warm tan top with subtle darker dots",
+		"attachment": "Cap flows evenly into stem",
+		"underside": "White gill-like ridges / tiny pale spines",
+		"stem": "Clean white stem, no ring",
+		"cross_section": "Firm solid white flesh",
+		"base": "Clean tapered stem base, no cup"
+	  },
+	  "harvest": {
+		"knife_speed": 1.1,
+		"green_zone_ratio": 0.26
+	  },
+	  "outcome": "medicinal",
+	  "goat_reaction": {
+		"state": "happy",
+		"note": "The goat chews calmly and perks its ears right back up."
+	  },
+	  "self_test": {
+		"effect": "safe",
+		"note": "Mild, slightly peppery crunch. Gentle warmth in your chest."
+	  },
+	  "spawning": {
+		"rarity": "common",
+		"group_min": 1,
+		"group_max": 3
+	  }
+	},
+	{
+	  "id": "destroying_angel",
+	  "sprite_index": 3,
+	  "name": "Destroying Angel",
+	  "category": "lookalike",
+	  "substrate": "grass",
+	  "traits": {
+		"cap": "Pale white top, smooth",
+		"attachment": "Free cap over stem",
+		"underside": "Crowded pure-white gills",
+		"stem": "White stem with hanging skirt ring",
+		"cross_section": "White flesh, slightly hollow core",
+		"base": "Swollen cup-like volva at the root"
+	  },
+	  "harvest": {
+		"knife_speed": 1.35,
+		"green_zone_ratio": 0.2
+	  },
+	  "outcome": "lethal",
+	  "goat_reaction": {
+		"state": "vomit",
+		"note": "Barnaby projectile vomits green slime, then recovers unharmed."
+	  },
+	  "self_test": {
+		"effect": "sick",
+		"note": "Deceptively mild taste followed by cold sweat. Deadly poison!"
+	  },
+	  "spawning": {
+		"rarity": "rare",
+		"group_min": 1,
+		"group_max": 1
+	  }
+	},
+	{
+	  "id": "honey_cap",
+	  "sprite_index": 4,
+	  "name": "Honey Cluster",
+	  "category": "culinary",
+	  "substrate": "hollow_stump",
+	  "traits": {
+		"cap": "Golden-amber caps with tiny dark scales",
+		"attachment": "Clustered caps on curved stems",
+		"underside": "Cream gills",
+		"stem": "Thin pale ring near top of stem",
+		"cross_section": "White fibrous stem core",
+		"base": "Fused cluster base"
+	  },
+	  "harvest": {
+		"knife_speed": 0.95,
+		"green_zone_ratio": 0.32
+	  },
+	  "outcome": "edible",
+	  "goat_reaction": {
+		"state": "happy",
+		"note": "The goat snaps up the cluster happily."
+	  },
+	  "self_test": {
+		"effect": "safe",
+		"note": "Sweet woodsy taste with a faint astringent finish."
+	  },
+	  "spawning": {
+		"rarity": "common",
+		"group_min": 2,
+		"group_max": 3
+	  }
+	},
+	{
+	  "id": "funeral_bell",
+	  "sprite_index": 5,
+	  "name": "Funeral Bell",
+	  "category": "lookalike",
+	  "substrate": "hollow_stump",
+	  "traits": {
+		"cap": "Smooth amber-brown cap, paler rim",
+		"attachment": "Gills meet stem cleanly",
+		"underside": "Rusty-brown gills",
+		"stem": "Slender brown stem with dark spore ring",
+		"cross_section": "Watery dark-brown hollow stem",
+		"base": "Thin fragile base"
+	  },
+	  "harvest": {
+		"knife_speed": 1.3,
+		"green_zone_ratio": 0.22
+	  },
+	  "outcome": "lethal",
+	  "goat_reaction": {
+		"state": "vomit",
+		"note": "Barnaby projectile vomits green slime, then recovers unharmed."
+	  },
+	  "self_test": {
+		"effect": "sick",
+		"note": "Bitter rot on the tongue and instant nausea. Lethal toxin!"
+	  },
+	  "spawning": {
+		"rarity": "uncommon",
+		"group_min": 1,
+		"group_max": 3
+	  }
+	}
+  ]
+}
